@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阿杜生日快乐</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #ffe4e1, #ffd700);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #d6336c;
+      margin-top: 2rem;
+      text-shadow: 2px 2px 6px rgba(255,255,255,0.8);
+    }
+    .section {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.7);
+      border-radius: 1rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    .emoji {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      margin: 2rem 0;
+      font-size: 0.9rem;
+      color: #444;
+    }
+    button {
+      background: #ff69b4;
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    /* 倒计时样式 */
+    #countdown {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 5rem;
+      font-weight: bold;
+      color: #d6336c;
+      text-shadow: 2px 2px 6px rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.8);
+      padding: 2rem 4rem;
+      border-radius: 1rem;
+      z-index: 1000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="countdown">3</div>
+
+  <h1>🎉 生日快乐，阿杜！ 🎉</h1>
+
+  <div class="section">
+    <span class="emoji">🌟</span>
+    动画世界的冒险<br>
+    愿你像动画主角一样，充满勇气和梦想，在人生的冒险中不断成长！
+  </div>
+
+  <div class="section">
+    <span class="emoji">🎭</span>
+    精彩的故事情节<br>
+    每一个生日都是新篇章的开始，愿你的人生如精彩动画般充满惊喜！
+  </div>
+
+  <div class="section">
+    <span class="emoji">🚀</span>
+    超越极限<br>
+    像动画中的英雄一样，勇敢面对挑战，超越自我，实现所有梦想
+  </div>
+
+  <div class="section">
+    <span class="emoji">🎈 特别的生日祝福 🎈</span>
+    <p>
+      亲爱的阿杜，在这个特殊的日子里，<br>
+      愿你的每一天都像最喜欢的动画一样精彩纷呈，<br>
+      愿你的梦想如动画中的魔法般绚烂绽放，<br>
+      愿你的友谊如动画里的伙伴情深意重，<br>
+      愿你的人生充满无限的可能和美好！
+    </p>
+    <p>🎊 生日快乐，永远年轻，永远热血！🎊</p>
+    <p>—— 来自 阿牛</p>
+  </div>
+
+  <div class="section">
+    <span class="emoji">🎂</span>
+    友情提示：别忘了吹灭生日蜡烛——愿望会被动画女主角偷偷实现的 😉
+  </div>
+
+  <button onclick="playSong()">播放生日快乐歌 🎵</button>
+  <button onclick="startCountdown()">开始庆祝 🎊</button>
+
+  <footer>为 阿杜 制作 • 9月18日</footer>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // 🎵 Web Audio API 播放生日快乐歌
+    function playSong() {
+      const context = new (window.AudioContext || window.webkitAudioContext)();
+      const o = context.createOscillator();
+      const g = context.createGain();
+      o.type = "sine";
+      o.connect(g);
+      g.connect(context.destination);
+
+      const notes = [
+        { f: 264, t: 0.4 }, { f: 264, t: 0.4 }, { f: 297, t: 0.8 },
+        { f: 264, t: 0.8 }, { f: 352, t: 0.8 }, { f: 330, t: 1.6 },
+        { f: 264, t: 0.4 }, { f: 264, t: 0.4 }, { f: 297, t: 0.8 },
+        { f: 264, t: 0.8 }, { f: 396, t: 0.8 }, { f: 352, t: 1.6 },
+        { f: 264, t: 0.4 }, { f: 264, t: 0.4 }, { f: 528, t: 0.8 },
+        { f: 440, t: 0.8 }, { f: 352, t: 0.8 }, { f: 330, t: 0.8 }, { f: 297, t: 0.8 },
+        { f: 466, t: 0.4 }, { f: 466, t: 0.4 }, { f: 440, t: 0.8 },
+        { f: 352, t: 0.8 }, { f: 396, t: 0.8 }, { f: 352, t: 1.6 },
+      ];
+
+      let time = context.currentTime;
+      notes.forEach(n => {
+        o.frequency.setValueAtTime(n.f, time);
+        g.gain.setValueAtTime(0.3, time);
+        time += n.t;
+        g.gain.setValueAtTime(0, time);
+      });
+
+      o.start();
+      o.stop(time);
+    }
+
+    // 🎉 彩带特效
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function ConfettiPiece() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height - canvas.height;
+      this.r = Math.random() * 6 + 4;
+      this.d = Math.random() * 200 + 50;
+      this.color = `hsl(${Math.random() * 360},100%,50%)`;
+    }
+
+    let confetti = [];
+    for (let i = 0; i < 200; i++) confetti.push(new ConfettiPiece());
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach(c => {
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+      });
+      update();
+      requestAnimationFrame(draw);
+    }
+
+    function update() {
+      confetti.forEach(c => {
+        c.y += Math.cos(c.d) + 1 + c.r / 2;
+        c.x += Math.sin(c.d);
+        if (c.y > canvas.height) {
+          c.y = -10;
+          c.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    // ⏳ 开始倒计时
+    function startCountdown() {
+      let count = 3;
+      const countdownEl = document.getElementById("countdown");
+      countdownEl.style.display = "block";
+      countdownEl.textContent = count;
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownEl.textContent = count;
+        } else {
+          clearInterval(timer);
+          countdownEl.remove();
+          playSong(); // 用户已点击，允许播放
+          draw();     // 启动彩带
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
